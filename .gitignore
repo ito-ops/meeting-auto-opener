@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (only if you add tooling later)
+node_modules/
+npm-debug.log*
+
+# Packaged extension
+*.zip
+*.crx
+*.pem

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+    <title>Meeting Auto Opener — Settings</title>
+  </head>
+  <body>
+    <main>
+      <h1>Meeting Auto Opener</h1>
+      <p class="lead">
+        Reads your Google Calendar and automatically opens Zoom / Google Meet links a
+        few minutes before each meeting.
+      </p>
+
+      <form id="form">
+        <fieldset>
+          <legend>Calendar source</legend>
+
+          <label class="radio">
+            <input type="radio" name="source" value="ics" />
+            <span>
+              <strong>Secret iCal URL</strong> — no setup, recommended to start.
+            </span>
+          </label>
+
+          <div id="ics-block" class="indent">
+            <label for="icsUrls">Secret iCal (.ics) address(es), one per line</label>
+            <textarea id="icsUrls" rows="3" placeholder="https://calendar.google.com/calendar/ical/...%40group.calendar.google.com/private-.../basic.ics"></textarea>
+            <p class="hint">
+              Google Calendar → Settings → <em>Settings for my calendars</em> → pick a
+              calendar → <em>Integrate calendar</em> → copy <em>Secret address in iCal
+              format</em>. Keep this URL private.
+            </p>
+          </div>
+
+          <label class="radio">
+            <input type="radio" name="source" value="api" />
+            <span>
+              <strong>Google Calendar API</strong> — real-time &amp; recurring events,
+              needs a one-time OAuth setup (see the README).
+            </span>
+          </label>
+
+          <div id="api-block" class="indent">
+            <button type="button" id="authorize" class="btn btn-secondary">
+              Connect Google account
+            </button>
+            <span id="auth-status" class="auth-status"></span>
+            <p class="hint">
+              Extension ID: <code id="ext-id"></code> — you need this when creating the
+              OAuth client in Google Cloud Console.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Timing</legend>
+          <div class="row">
+            <label for="leadMinutes">Open this many minutes before start</label>
+            <input type="number" id="leadMinutes" min="0" max="60" step="1" />
+          </div>
+          <div class="row">
+            <label for="lookaheadHours">Look ahead (hours)</label>
+            <input type="number" id="lookaheadHours" min="1" max="168" step="1" />
+          </div>
+          <div class="row">
+            <label for="refreshMinutes">Re-check calendar every (minutes)</label>
+            <input type="number" id="refreshMinutes" min="1" max="120" step="1" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which links to open</legend>
+          <label class="check"><input type="checkbox" id="openZoom" /> Zoom</label>
+          <label class="check"><input type="checkbox" id="openMeet" /> Google Meet</label>
+          <label class="check"><input type="checkbox" id="openTeams" /> Microsoft Teams</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Behavior</legend>
+          <label class="check"><input type="checkbox" id="activateTab" /> Make the opened tab active</label>
+          <label class="check"><input type="checkbox" id="focusWindow" /> Bring the browser window to the front</label>
+          <label class="check"><input type="checkbox" id="notify" /> Show a desktop notification</label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn">Save</button>
+          <span id="saved" class="saved"></span>
+        </div>
+      </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

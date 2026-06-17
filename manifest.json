@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Meeting Auto Opener",
+  "version": "1.0.0",
+  "description": "Reads your Google Calendar and automatically opens Zoom / Google Meet links 1 minute before each meeting starts.",
+  "minimum_chrome_version": "110",
+  "permissions": ["alarms", "storage", "notifications", "identity"],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://calendar.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Meeting Auto Opener",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "oauth2": {
+    "client_id": "REPLACE_WITH_YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/calendar.events.readonly"]
+  }
+}

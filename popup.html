@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Meeting Auto Opener</title>
+  </head>
+  <body>
+    <header>
+      <h1>Meeting Auto Opener</h1>
+      <span id="source-badge" class="badge"></span>
+    </header>
+
+    <div id="status" class="status"></div>
+
+    <section>
+      <h2>Upcoming auto-opens</h2>
+      <ul id="list" class="list">
+        <li class="empty">Loading…</li>
+      </ul>
+    </section>
+
+    <footer>
+      <button id="refresh" class="btn">Refresh now</button>
+      <button id="options" class="btn btn-secondary">Settings</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
